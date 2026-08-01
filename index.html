@@ -1,0 +1,258 @@
+-- ==========================================================
+-- LEGEND SCRIPT - WIDE VIP MENU (LOGO + MENU TOGGLE BUTTON)
+-- Developed by: Yuseef Surchi and Blnd Surchi
+-- ==========================================================
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+
+-- 1. سیستەمێ پاسووردی (قەبولکرنا Small و Capital ب بێ کێماسی)
+local function createPasswordSystem()
+    local PassGui = Instance.new("ScreenGui")
+    PassGui.Name = "LegendPasswordGui"
+    PassGui.Parent = CoreGui
+
+    local MainPass = Instance.new("Frame")
+    MainPass.Parent = PassGui
+    MainPass.BackgroundColor3 = Color3.fromRGB(22, 22, 30)
+    MainPass.Position = UDim2.new(0.5, -160, 0.5, -110)
+    MainPass.Size = UDim2.new(0, 320, 0, 210)
+    MainPass.Active = true
+    MainPass.Draggable = true
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = MainPass
+    Title.BackgroundColor3 = Color3.fromRGB(30, 30, 42)
+    Title.Size = UDim2.new(1, 0, 0, 40)
+    Title.Font = Enum.Font.SourceSansBold
+    Title.Text = "LOGIN VIP"
+    Title.TextColor3 = Color3.fromRGB(255, 215, 0)
+    Title.TextSize = 15
+
+    local TextBox = Instance.new("TextBox")
+    TextBox.Parent = MainPass
+    TextBox.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+    TextBox.Position = UDim2.new(0, 25, 0, 60)
+    TextBox.Size = UDim2.new(0, 270, 0, 40)
+    TextBox.Font = Enum.Font.SourceSans
+    TextBox.PlaceholderText = "پاسووردی لێرە بنڤیسە..."
+    TextBox.Text = ""
+    TextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextBox.TextSize = 13
+
+    local SubmitBtn = Instance.new("TextButton")
+    SubmitBtn.Parent = MainPass
+    SubmitBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 100)
+    SubmitBtn.Position = UDim2.new(0, 25, 0, 125)
+    SubmitBtn.Size = UDim2.new(0, 270, 0, 45)
+    SubmitBtn.Font = Enum.Font.SourceSansBold
+    SubmitBtn.Text = "چوونەژوور (Login)"
+    SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    SubmitBtn.TextSize = 14
+
+    SubmitBtn.MouseButton1Click:Connect(function()
+        local txt = string.lower(string.gsub(TextBox.Text, "%s+", ""))
+        
+        if txt == string.lower("@YUSEEF_SURCHI") or txt == "@blnd_555" or txt == string.lower("@ArthUr3345") then
+            PassGui:Destroy()
+            createMainCheatMenu()
+        else
+            TextBox.Text = ""
+            TextBox.PlaceholderText = "پاسوورد خەلەتە!"
+        end
+    end)
+end
+
+-- 2. مێنۆیا سەرەکی (دگەل دوگمەیا MENU و لۆگۆیا وێنەی)
+function createMainCheatMenu()
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.Name = "LegendExtraLargeMenu"
+    ScreenGui.Parent = CoreGui
+
+    -- دوگمەیا سەرەکی یا گرتن و ڤاکرنا مێنۆیێ (Open/Close Menu Button)
+    local OpenCloseBtn = Instance.new("TextButton")
+    OpenCloseBtn.Parent = ScreenGui
+    OpenCloseBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 42)
+    OpenCloseBtn.Position = UDim2.new(0, 20, 0.5, -30)
+    OpenCloseBtn.Size = UDim2.new(0, 60, 0, 60)
+    OpenCloseBtn.Font = Enum.Font.SourceSansBold
+    OpenCloseBtn.Text = "MENU"
+    OpenCloseBtn.TextColor3 = Color3.fromRGB(255, 215, 0)
+    OpenCloseBtn.TextSize = 13
+    OpenCloseBtn.Active = true
+    OpenCloseBtn.Draggable = true
+
+    local BtnStroke = Instance.new("UIStroke")
+    BtnStroke.Parent = OpenCloseBtn
+    BtnStroke.Color = Color3.fromRGB(255, 215, 0)
+    BtnStroke.Thickness = 2
+
+    -- قەبارێ مێنۆیێ
+    local MainFrame = Instance.new("Frame")
+    MainFrame.Parent = ScreenGui
+    MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+    MainFrame.Position = UDim2.new(0, 95, 0.5, -240)
+    MainFrame.Size = UDim2.new(0, 350, 0, 480)
+    MainFrame.Active = true
+    MainFrame.Draggable = true
+
+    local TopBar = Instance.new("Frame")
+    TopBar.Parent = MainFrame
+    TopBar.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+    TopBar.Size = UDim2.new(1, 0, 0, 45)
+
+    -- لۆگۆیا وێنەی (Logo Image ژ گیتهەبێ)
+    local LogoImg = Instance.new("ImageLabel")
+    LogoImg.Parent = TopBar
+    LogoImg.BackgroundTransparency = 1
+    LogoImg.Position = UDim2.new(0, 8, 0, 6)
+    LogoImg.Size = UDim2.new(0, 33, 0, 33)
+    -- لێرەدا لینکا Raw یا logo.png یا گیتهەبا خۆ دانە:
+    LogoImg.Image = "https://raw.githubusercontent.com/ناڤێ_تە/ناڤێ_پەڕگەیا_تە/main/logo.png"
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = TopBar
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 50, 0, 0)
+    Title.Size = UDim2.new(0, 280, 1, 0)
+    Title.Font = Enum.Font.SourceSansBold
+    Title.Text = "LEGEND SCRIPT - VIP ULTRA"
+    Title.TextColor3 = Color3.fromRGB(255, 215, 0)
+    Title.TextSize = 14
+
+    -- دوگمەیا تەلەگرامێ
+    local TgBtn = Instance.new("TextButton")
+    TgBtn.Parent = MainFrame
+    TgBtn.BackgroundColor3 = Color3.fromRGB(0, 136, 204)
+    TgBtn.Position = UDim2.new(0, 20, 0, 60)
+    TgBtn.Size = UDim2.new(0, 310, 0, 42)
+    TgBtn.Font = Enum.Font.SourceSansBold
+    TgBtn.Text = "تەلەگرام: @LEGEND_MODS33"
+    TgBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TgBtn.TextSize = 12
+
+    TgBtn.MouseButton1Click:Connect(function()
+        setclipboard("https://t.me/LEGEND_MODS33")
+        TgBtn.Text = "لینک هاتە کپی کردن!"
+        task.wait(2)
+        TgBtn.Text = "تەلەگرام: @LEGEND_MODS33"
+    end)
+
+    -- دوگمەیا Noclip
+    local noclipActive = false
+    local NoclipBtn = Instance.new("TextButton")
+    NoclipBtn.Parent = MainFrame
+    NoclipBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+    NoclipBtn.Position = UDim2.new(0, 20, 0, 115)
+    NoclipBtn.Size = UDim2.new(0, 310, 0, 42)
+    NoclipBtn.Font = Enum.Font.SourceSansBold
+    NoclipBtn.Text = "Noclip: [ OFF ]"
+    NoclipBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    NoclipBtn.TextSize = 13
+
+    NoclipBtn.MouseButton1Click:Connect(function()
+        noclipActive = not noclipActive
+        if noclipActive then
+            NoclipBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 80)
+            NoclipBtn.Text = "Noclip: [ ON ]"
+        else
+            NoclipBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+            NoclipBtn.Text = "Noclip: [ OFF ]"
+        end
+    end)
+
+    RunService.Stepped:Connect(function()
+        if noclipActive and LocalPlayer.Character then
+            for _, part in pairs(LocalPlayer.Character:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.CanCollide = false
+                end
+            end
+        end
+    end)
+
+    -- لەزاتیا یاریزانێ (Speed)
+    local SpeedLbl = Instance.new("TextLabel")
+    SpeedLbl.Parent = MainFrame
+    SpeedLbl.BackgroundTransparency = 1
+    SpeedLbl.Position = UDim2.new(0, 20, 0, 170)
+    SpeedLbl.Size = UDim2.new(0, 310, 0, 22)
+    SpeedLbl.Font = Enum.Font.SourceSansBold
+    SpeedLbl.Text = "لەزاتیا یاریزانێ (Speed):"
+    SpeedLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    SpeedLbl.TextSize = 13
+
+    local SpeedBox = Instance.new("TextBox")
+    SpeedBox.Parent = MainFrame
+    SpeedBox.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+    SpeedBox.Position = UDim2.new(0, 20, 0, 195)
+    SpeedBox.Size = UDim2.new(0, 310, 0, 42)
+    SpeedBox.Font = Enum.Font.SourceSans
+    SpeedBox.PlaceholderText = "لەزاتی لێرە بنڤیسە..."
+    SpeedBox.Text = "150"
+    SpeedBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    SpeedBox.TextSize = 13
+
+    RunService.RenderStepped:Connect(function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            local spd = tonumber(SpeedBox.Text)
+            if spd then
+                LocalPlayer.Character.Humanoid.WalkSpeed = spd
+            end
+        end
+    end)
+
+    -- بەرزییا بازی (Custom JumpPower)
+    local JumpLbl = Instance.new("TextLabel")
+    JumpLbl.Parent = MainFrame
+    JumpLbl.BackgroundTransparency = 1
+    JumpLbl.Position = UDim2.new(0, 20, 0, 250)
+    JumpLbl.Size = UDim2.new(0, 310, 0, 22)
+    JumpLbl.Font = Enum.Font.SourceSansBold
+    JumpLbl.Text = "بەرزییا بازی (JumpPower):"
+    JumpLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    JumpLbl.TextSize = 13
+
+    local JumpBox = Instance.new("TextBox")
+    JumpBox.Parent = MainFrame
+    JumpBox.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+    JumpBox.Position = UDim2.new(0, 20, 0, 275)
+    JumpBox.Size = UDim2.new(0, 310, 0, 42)
+    JumpBox.Font = Enum.Font.SourceSans
+    JumpBox.PlaceholderText = "جەمپ لێرە بنڤیسە..."
+    JumpBox.Text = "100"
+    JumpBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    JumpBox.TextSize = 13
+
+    RunService.RenderStepped:Connect(function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            local jmp = tonumber(JumpBox.Text)
+            if jmp then
+                LocalPlayer.Character.Humanoid.UseJumpPower = true
+                LocalPlayer.Character.Humanoid.JumpPower = jmp
+            end
+        end
+    end)
+
+    -- نیشاندانا ناڤێن پەرەپێدەران
+    local DevLabel = Instance.new("TextLabel")
+    DevLabel.Parent = MainFrame
+    DevLabel.BackgroundTransparency = 1
+    DevLabel.Position = UDim2.new(0, 20, 0, 325)
+    DevLabel.Size = UDim2.new(0, 310, 0, 25)
+    DevLabel.Font = Enum.Font.SourceSansBold
+    DevLabel.Text = "Devs: Yuseef Surchi & Blnd Surchi"
+    DevLabel.TextColor3 = Color3.fromRGB(0, 210, 255)
+    DevLabel.TextSize = 12
+
+    -- کۆنترۆلا ڤەکرن و داخستنا مێنۆیێ ب دوگمەیا MENU
+    local menuVisible = true
+    OpenCloseBtn.MouseButton1Click:Connect(function()
+        menuVisible = not menuVisible
+        MainFrame.Visible = menuVisible
+    end)
+end
+
+createPasswordSystem()
